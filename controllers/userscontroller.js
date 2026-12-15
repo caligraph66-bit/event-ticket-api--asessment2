@@ -82,6 +82,12 @@ const deleteUser = (req, res) => {
 // REGISTER using PostgreSQL
 const registerUser = async (req, res) => {
     try {
+        if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+            return res.status(400).json({
+                message: "A JSON request body is required. In Postman, select Body > raw > JSON."
+            });
+        }
+
         const { username, email, password } = req.body;
 
         if (!username || !email || !password) {
@@ -113,6 +119,12 @@ const registerUser = async (req, res) => {
 // LOGIN using PostgreSQL + JWT
 const loginUser = async (req, res) => {
     try {
+        if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+            return res.status(400).json({
+                message: "A JSON request body is required. In Postman, select Body > raw > JSON."
+            });
+        }
+
         const { email, password } = req.body;
 
         if (!email || !password) {

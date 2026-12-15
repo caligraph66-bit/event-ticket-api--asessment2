@@ -1,5 +1,5 @@
 const express = require("express");
-const usersController = require("../controllers/usersController");
+const usersController = require("../controllers/userscontroller");
 const authMiddleware = require("../middleware/authmiddleware");
 
 const router = express.Router();

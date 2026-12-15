@@ -8,7 +8,7 @@ const {
     createTicket,
     updateTicket,
     deleteTicket
-} = require("../controllers/ticketsController");
+} = require("../controllers/ticketscontroller");
 
 router.get("/", getTickets);
 router.get("/:id", getTicket);
