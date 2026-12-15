@@ -1,5 +1,7 @@
 const express = require("express");
-
+//const categoriescontroller =require("../controllers/categoriescontroller.js");
+const categoriescontroller=require("../controllers/categoriescontroller.js")
+const router = express.Router();
 const {
     getAllCategories,
     getCategoryById,
@@ -8,7 +10,7 @@ const {
     deleteCategory
 } = require("../controllers/categoriescontroller");
 
-const router = express.Router();
+
 
 router.get("/", getAllCategories);
 router.get("/:id", getCategoryById);
