@@ -26,7 +26,15 @@ app.get("/", (req, res) => {
     });
 });
 
+// Global error handler — returns JSON instead of HTML crashes
+app.use((err, req, res, next) => {
+    console.error("Unhandled error:", err.message);
+    res.status(500).json({
+        message: "Internal server error",
+        error: err.message
+    });
+});
+
 app.listen(3000, () => {
-    //console.log("Server is running on port 3000");
-    console.log('http://localhost:3000')
+    console.log("Server is running on port 3000");
 });

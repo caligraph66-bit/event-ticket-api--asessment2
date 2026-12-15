@@ -21,47 +21,73 @@ const getUser = (req, res) => {
 
 // CREATE user using db.json
 const createUser = (req, res) => {
-    const { name, email } = req.body;
+    try {
+        if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+            return res.status(400).json({
+                message: "A JSON request body is required. In Postman, select Body > raw > JSON."
+            });
+        }
 
-    if (!name || !email) {
-        return res.status(400).json({
-            message: "Name and email are required"
+        const { name, email } = req.body;
+
+        if (!name || !email) {
+            return res.status(400).json({
+                message: "Name and email are required"
+            });
+        }
+
+        const user = {
+            id: db.users.length + 1,
+            name: name,
+            email: email
+        };
+
+        db.users.push(user);
+
+        res.status(201).json(user);
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to create user",
+            error: error.message
         });
     }
-
-    const user = {
-        id: db.users.length + 1,
-        name: name,
-        email: email
-    };
-
-    db.users.push(user);
-
-    res.status(201).json(user);
 };
 
 // UPDATE user
 const updateUser = (req, res) => {
-    const user = db.users.find(u => u.id == req.params.id);
+    try {
+        const user = db.users.find(u => u.id == req.params.id);
 
-    if (!user) {
-        return res.status(404).json({
-            message: "User not found"
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+            return res.status(400).json({
+                message: "A JSON request body is required. In Postman, select Body > raw > JSON."
+            });
+        }
+
+        const { name, email } = req.body;
+
+        if (!name || !email) {
+            return res.status(400).json({
+                message: "Name and email are required"
+            });
+        }
+
+        user.name = name;
+        user.email = email;
+
+        res.status(200).json(user);
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to update user",
+            error: error.message
         });
     }
-
-    const { name, email } = req.body;
-
-    if (!name || !email) {
-        return res.status(400).json({
-            message: "Name and email are required"
-        });
-    }
-
-    user.name = name;
-    user.email = email;
-
-    res.status(200).json(user);
 };
 
 // DELETE user
