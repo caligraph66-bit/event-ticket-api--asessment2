@@ -1,23 +1,36 @@
-const categoriesModel = require("../models/categoriesModel");
+const db = require("../db.json");
 
 const getAllCategories = async () => {
-    return await categoriesModel.getAllCategories();
+    return db.categories;
 };
 
 const getCategoryById = async (id) => {
-    return await categoriesModel.getCategoryById(id);
+    return db.categories.find(c => c.id == id);
 };
 
 const createCategory = async (name) => {
-    return await categoriesModel.createCategory(name);
+    const category = {
+        id: db.categories.length + 1,
+        name: name
+    };
+    db.categories.push(category);
+    return category;
 };
 
 const updateCategory = async (id, name) => {
-    return await categoriesModel.updateCategory(id, name);
+    const category = db.categories.find(c => c.id == id);
+    if (category) {
+        category.name = name;
+    }
+    return category;
 };
 
 const deleteCategory = async (id) => {
-    return await categoriesModel.deleteCategory(id);
+    const index = db.categories.findIndex(c => c.id == id);
+    if (index === -1) {
+        return null;
+    }
+    return db.categories.splice(index, 1)[0];
 };
 
 module.exports = {

@@ -1,63 +1,38 @@
-const pool = require("../config/database");
-const bcrypt = require("bcryptjs");
+const db = require("../db.json");
 const jwt = require("jsonwebtoken");
 
-async function registerUser(username, email, password) {
-    // Check if the email already exists
-    const existingUser = await pool.query(
-        "SELECT * FROM users WHERE email = $1",
-        [email]
-    );
+const JWT_SECRET = process.env.JWT_SECRET || "event_ticket_secret";
 
-    if (existingUser.rows.length > 0) {
+async function registerUser(username, email, password) {
+    if (db.users.find(u => u.email === email)) {
         throw new Error("Email already exists");
     }
 
-    // Hash the password
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = {
+        id: db.users.length + 1,
+        username: username,
+        email: email,
+        password: password
+    };
 
-    // Save the user
-    const result = await pool.query(
-        `INSERT INTO users (username, email, password)
-         VALUES ($1, $2, $3)
-         RETURNING user_id, username, email`,
-        [username, email, hashedPassword]
-    );
-
-    return result.rows[0];
+    db.users.push(user);
+    return user;
 }
 
 async function loginUser(email, password) {
-    // Find the user
-    const result = await pool.query(
-        "SELECT * FROM users WHERE email = $1",
-        [email]
-    );
+    const user = db.users.find(u => u.email === email);
 
-    if (result.rows.length === 0) {
+    if (!user || user.password !== password) {
         throw new Error("Invalid email or password");
     }
 
-    const user = result.rows[0];
-
-    // Check the password
-    const passwordMatch = await bcrypt.compare(
-        password,
-        user.password
-    );
-
-    if (!passwordMatch) {
-        throw new Error("Invalid email or password");
-    }
-
-    // Create JWT token
     const token = jwt.sign(
         {
-            user_id: user.user_id,
+            user_id: user.id,
             username: user.username,
             email: user.email
         },
-        process.env.JWT_SECRET,
+        JWT_SECRET,
         {
             expiresIn: "1h"
         }
@@ -67,7 +42,7 @@ async function loginUser(email, password) {
         message: "Login successful",
         token: token,
         user: {
-            user_id: user.user_id,
+            user_id: user.id,
             username: user.username,
             email: user.email
         }

@@ -13,5 +13,16 @@
     { "id": 1, "userId": 1, "eventId": 1, "quantity": 2, "status": "booked" },
     { "id": 2, "userId": 2, "eventId": 2, "quantity": 1, "status": "booked" },
     { "id": 3, "userId": 3, "eventId": 1, "quantity": 1, "status": "cancelled" }
+  ],
+  "categories": [
+    { "id": 1, "name": "Technology" },
+    { "id": 2, "name": "Music" },
+    { "id": 3, "name": "Business" }
+  ],
+  "products": [
+    { "id": 1, "name": "Sample Product", "description": "A sample product", "price": 100, "category_id": 1 }
+  ],
+  "reviews": [
+    { "id": 1, "product_id": 1, "rating": 5, "comment": "Great product!" }
   ]
 }
